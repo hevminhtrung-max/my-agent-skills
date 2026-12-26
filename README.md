@@ -1,8 +1,8 @@
 # My Agent Skills
 
-Kho tổng hợp trọn bộ **56 Agent Skills** từ 5 bộ kỹ năng mã nguồn mở phổ biến cho các AI coding agent (Antigravity, Claude Code, Codex, Cursor, OpenCode, v.v.), được chuẩn hóa trong thư mục `.agents/skills/`.
+Kho tổng hợp trọn bộ **80 Agent Skills** từ 7 bộ kỹ năng phổ biến cho các AI coding agent (Antigravity, Claude Code, Codex, Cursor, OpenCode, v.v.), được chuẩn hóa trong thư mục `.agents/skills/`.
 
-## Tổng quan 5 bộ Skill
+## Tổng quan 7 bộ Skill
 
 | # | Bộ Skill | Nguồn chính thức | Commit | Số lượng | Công dụng chính |
 |---|---|---|---|---:|---|
@@ -11,6 +11,8 @@ Kho tổng hợp trọn bộ **56 Agent Skills** từ 5 bộ kỹ năng mã ngu�
 | 3 | **Graphify** | [Graphify-Labs/graphify](https://github.com/Graphify-Labs/graphify) | `9306010` | 1 | Quét mã nguồn & tài liệu thành Knowledge Graph truy vấn được, giảm đáng kể lượng token đọc file |
 | 4 | **Agent Skills** | [addyosmani/agent-skills](https://github.com/addyosmani/agent-skills) | `702dac3` | 26 | Bộ kỹ năng thực chiến toàn bộ vòng đời SDLC do Addy Osmani (cựu Engineering Lead tại Google) xây dựng |
 | 5 | **Superpowers** | [obra/superpowers](https://github.com/obra/superpowers) | `522986d` | 15 | Framework phát triển phần mềm có kỷ luật: brainstorm, lập kế hoạch, TDD, debug có hệ thống, xác minh trước khi kết luận |
+| 6 | **HyperFrames** | [heygen-com/hyperframes](https://github.com/heygen-com/hyperframes) | `137cb87` | 10 | Dựng, tạo hiệu ứng, thêm caption và render video MP4 từ HTML bằng AI agent (kèm registry block, media, Figma, slideshow) |
+| 7 | **Remotion** | [remotion-dev/skills](https://github.com/remotion-dev/skills) | `2d81424` | 14 | Tạo, xem trước, thêm phụ đề và render video bằng React code với Remotion (v4.0.551) |
 
 > **Xử lý trùng tên:** Cả **Agent Skills** và **Superpowers** đều có skill `test-driven-development`. Để giữ trọn vẹn cả hai mà không ghi đè:
 > - `test-driven-development` = phiên bản của **Addy Osmani Agent Skills**
@@ -23,14 +25,15 @@ Kho tổng hợp trọn bộ **56 Agent Skills** từ 5 bộ kỹ năng mã ngu�
 ### 1. Cài toàn bộ bằng `skills` CLI (Antigravity, Claude Code, Codex, Cursor, Windsurf...)
 
 ```bash
-# Cài toàn bộ 56 skill từ repo này
+# Cài toàn bộ 80 skill từ repo này
 npx skills add hevminhtrung-max/my-agent-skills
 
 # Xem danh sách trước khi chọn cài lẻ
 npx skills add hevminhtrung-max/my-agent-skills --list
 
 # Ví dụ chỉ cài 1 skill cụ thể
-npx skills add hevminhtrung-max/my-agent-skills --skill ui-ux-pro-max
+npx skills add hevminhtrung-max/my-agent-skills --skill hyperframes
+npx skills add hevminhtrung-max/my-agent-skills --skill remotion-create
 ```
 
 ### 2. Dùng trực tiếp trong dự án (Project-scoped)
@@ -52,10 +55,12 @@ File quy tắc always-on của Ponytail được lưu sẵn tại `docs/ponytail
   uv tool install graphifyy
   # hoặc: pipx install graphifyy
   ```
+- **HyperFrames (`hyperframes`)**: Cần **Node.js** (CLI `npx hyperframes` hoặc chạy qua script kèm theo trong skill).
+- **Remotion (`remotion-create`)**: Cần **Node.js** để khởi tạo và render project Remotion (`npx create-video@latest`, `npx remotion render`).
 
 ---
 
-## Danh mục đầy đủ 56 Skills
+## Danh mục đầy đủ 80 Skills
 
 ### 1. Ponytail (7 skills)
 - `ponytail` — Chế độ lazy senior dev (`lite` / `full` / `ultra`)
@@ -123,8 +128,52 @@ File quy tắc always-on của Ponytail được lưu sẵn tại `docs/ponytail
 - `writing-skills` — Hướng dẫn viết và kiểm thử skill mới
 - `diagnosing-superpowers` — Chẩn đoán phiên làm việc Superpowers khi xảy ra sự cố
 
+### 6. HyperFrames — HeyGen (10 skills)
+- `hyperframes` — Quy trình chính dựng, tạo hiệu ứng, thêm caption và render video từ HTML ra MP4
+- `hyperframes-cli` — CLI scaffold dự án, kiểm tra từng frame, chỉnh timeline, preview, render và chia sẻ
+- `hyperframes-registry` — Tra cứu & cài ~450 block/component hiệu ứng video dựng sẵn dạng mã nguồn mở
+- `media-use` — Tìm và tạo media cho video (nhạc nền, hiệu ứng âm thanh, hình ảnh, icon)
+- `figma` — Đưa tài sản, design token và component từ Figma vào video HyperFrames
+- `remotion-to-hyperframes` — Chuyển đổi mã video/footage sẵn có sang HyperFrames và kiểm chứng từng frame
+- `reverse-any-video` — Tái dựng lại một video bất kỳ thành dự án HyperFrames chỉnh sửa được
+- `slideshow` — Tạo bài thuyết trình slideshow trực tiếp bằng HyperFrames
+- `style-sampling` — Tạo tập video mới theo phong cách mẫu đã được kiểm chứng
+- `agent-wrapped` *(community)* — Tạo video tổng kết "Wrapped" cá nhân từ lịch sử/ghi chú agent
+
+### 7. Remotion — Official Agent Skills (14 skills)
+- `remotion-best-practices` — Skill điều phối tổng hợp cho toàn bộ hệ sinh thái Remotion
+- `remotion-create` — Tạo dự án hoặc composition video mới bằng React với Remotion
+- `remotion-markup` — Thực hành chuẩn khi viết React markup cho composition, animation, layout, typography, audio
+- `remotion-studio` — Khởi chạy Remotion Studio để xem trước và chỉnh sửa video
+- `remotion-render` — Render video/audio/ảnh tĩnh hoặc xuất timeline OpenTimelineIO
+- `remotion-captions` — Thêm và tạo kiểu phụ đề/caption cho video
+- `remotion-maps` — Tạo video hoạt hình bản đồ (Mapbox, MapLibre, GeoJSON, CesiumJS 3D)
+- `remotion-elements` — Tìm và nhúng các component video tái sử dụng từ thư viện Elements
+- `remotion-interactivity` — Cấu trúc mã để các thành phần có thể chọn và sửa trực tiếp trong Studio
+- `remotion-saas` — Hướng dẫn kiến trúc khi tích hợp Remotion vào ứng dụng/SaaS
+- `remotion-multimedia` — Xử lý đa phương tiện trên trình duyệt với Mediabunny
+- `remotion-docs` — Tra cứu tài liệu API và hướng dẫn chính thức của Remotion
+- `remotion-upgrade` — Nâng cấp Remotion và các gói phụ thuộc liên quan
+- `remotion-license` — Tra cứu điều khoản giấy phép Remotion
+
+---
+
+## Lệnh Slash tích hợp sẵn của Google Antigravity (không cần cài thêm)
+
+Các lệnh sau đã có sẵn trực tiếp trong Antigravity — chỉ cần gõ trong khung chat:
+- `/plan` — Lập kế hoạch từng bước để duyệt trước khi sửa file
+- `/grill-me` — Hỏi từng câu để làm rõ yêu cầu ngay từ đầu
+- `/goal` — Giao mục tiêu lớn, tự chạy đến khi xác minh hoàn tất
+- `/browser` — Mở trình duyệt phụ để click, kiểm thử và chụp màn hình web app
+- `/learn` — Chuyển góp ý thành quy tắc/skill sau khi bạn phê duyệt
+- `/swarm` — Điều phối nhiều agent chuyên trách + verifier kiểm tra kết quả
+- `/automation` *(App)* / `/schedule` — Lập lịch tác vụ chạy nền định kỳ
+- `/btw` — Hỏi nhanh một câu bên lề không làm ngắt luồng chính
+- `/compact` — Tóm tắt cuộc hội thoại dài thành checkpoint để giải phóng context
+- `/boost` *(gói trả phí)* — Suy luận sâu đa agent cho bài toán/lỗi hóc búa
+
 ---
 
 ## Giấy phép & Ghi nhận nguồn
 
-Tất cả các skill được giữ nguyên giấy phép mã nguồn mở gốc (MIT / Apache-2.0). Xem đầy đủ thông tin bản quyền và commit nguồn tại [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+Tất cả các skill giữ nguyên giấy phép gốc từ kho mã nguồn tương ứng (MIT, Apache-2.0 và Remotion License). Xem đầy đủ thông tin bản quyền và commit nguồn tại [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
